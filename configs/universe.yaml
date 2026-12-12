@@ -1,0 +1,30 @@
+# Asset universe traded by the agent.
+# Index 0 of every weight vector is the base asset (cash). Order below = order in X_t.
+#
+# TODO(open-question): target chain and final asset list are not fixed yet
+# (docs/open-questions.md). Symbols below are candidates; addresses stay null until
+# verified on the chosen chain.
+
+chain:
+  name: null          # e.g. "ethereum", "arbitrum"
+  chain_id: null
+
+base_asset:
+  symbol: USDC
+  address: null
+  decimals: 6
+
+assets:
+  # issuer: xstocks -> tokenized equities/ETFs; ondo -> fixed income / Global Markets
+  # underlying: ticker used for the long training history (ADR-0005)
+  - { symbol: SPYx,  issuer: xstocks, underlying: SPY,  address: null, decimals: 18, listed_at: null }
+  - { symbol: QQQx,  issuer: xstocks, underlying: QQQ,  address: null, decimals: 18, listed_at: null }
+  - { symbol: AAPLx, issuer: xstocks, underlying: AAPL, address: null, decimals: 18, listed_at: null }
+  - { symbol: MSFTx, issuer: xstocks, underlying: MSFT, address: null, decimals: 18, listed_at: null }
+  - { symbol: NVDAx, issuer: xstocks, underlying: NVDA, address: null, decimals: 18, listed_at: null }
+  - { symbol: GOOGLx, issuer: xstocks, underlying: GOOGL, address: null, decimals: 18, listed_at: null }
+  - { symbol: AMZNx, issuer: xstocks, underlying: AMZN, address: null, decimals: 18, listed_at: null }
+  - { symbol: METAx, issuer: xstocks, underlying: META, address: null, decimals: 18, listed_at: null }
+  - { symbol: TSLAx, issuer: xstocks, underlying: TSLA, address: null, decimals: 18, listed_at: null }
+  - { symbol: USDY,  issuer: ondo,    underlying: null, address: null, decimals: 18, listed_at: null }
+  - { symbol: OUSG,  issuer: ondo,    underlying: null, address: null, decimals: 18, listed_at: null }

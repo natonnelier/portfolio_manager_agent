@@ -1,0 +1,19 @@
+{
+  "intent_id": "5b1f7c1e-2d3a-4c4e-9a51-0f6f3b2a9c10",
+  "status": "executed",
+  "reason": null,
+  "user_op_hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "tx_hash": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "block_number": 21000000,
+  "gas_cost_wei": "1250000000000000",
+  "fills": [
+    {
+      "sell_token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "buy_token": "0x2222222222222222222222222222222222222222",
+      "sell_amount": "500000000",
+      "buy_amount": "870000000000000000",
+      "slippage_bps": 12
+    }
+  ],
+  "realized_weights": [0.21, 0.49, 0.3]
+}

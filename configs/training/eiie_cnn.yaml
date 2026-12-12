@@ -1,0 +1,28 @@
+# EIIE-CNN baseline. Defaults follow Jiang, Xu & Liang (2017) unless noted.
+model:
+  topology: cnn               # cnn | lstm | birnn
+  window: 50                  # n: periods in X_t
+  features: [close, high, low]
+
+data:
+  period: 30min               # TODO(open-question): 30min vs. 1d decision frequency
+  train_start: null
+  train_end: null
+  test_start: null
+  test_end: null
+
+costs:
+  commission_rate: 0.0025     # c = 0.25%, used to compute mu_t
+
+osbl:
+  batch_size: 50
+  geometric_bias: 5.0e-5      # beta: sampling bias towards recent batches
+  steps: 100000
+  online_steps_per_period: 30
+
+optimizer:
+  name: adam
+  learning_rate: 3.0e-5
+  weight_decay: 1.0e-8
+
+seed: 42

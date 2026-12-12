@@ -1,0 +1,35 @@
+# Virtual uv workspace root: holds shared tooling config and dev dependencies.
+[tool.uv.workspace]
+members = ["packages/pm_core", "services/x402-mock"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.8",
+    "mypy>=1.13",
+    "jsonschema>=4.23",
+    "types-pyyaml>=6.0",
+    "types-jsonschema>=4.23",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["packages/pm_core/tests", "services/x402-mock/tests"]
+addopts = "--import-mode=importlib"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["notebooks", "contracts", "executor"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "SIM", "RUF"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["pm_core", "x402_mock"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+packages = ["pm_core", "x402_mock"]
+mypy_path = ["packages/pm_core/src", "services/x402-mock/src"]
+plugins = ["pydantic.mypy"]

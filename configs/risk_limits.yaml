@@ -1,0 +1,18 @@
+# Single source of truth for risk limits (CLAUDE.md invariant 2).
+# Read by pm_core.orchestrator (off-chain pre-flight) and by the contract deploy
+# scripts (hook parameters). Basis points: 1 bps = 0.01%.
+
+max_slippage_bps: 50              # per swap, vs. quoted price
+max_nav_drop_bps: 150             # postCheck: max portfolio value drop within one UserOp
+max_weight_per_asset: 0.35        # cap on any non-cash asset weight
+min_cash_weight: 0.02             # always keep some USDC for fees
+max_turnover_per_rebalance: 0.5   # sum(|w_t - w'_{t-1}|) / 2
+min_trade_notional_usd: 10        # skip dust trades
+max_trade_notional_usd: 10000     # per swap
+
+session_key:
+  ttl_seconds: 86400              # session key validity window
+  max_userops_per_day: 48
+
+sanctions:
+  enforce_ofac_precheck: true

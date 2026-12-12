@@ -1,0 +1,35 @@
+# Local stack for end-to-end runs. See docs/adr/0004-fork-based-testing.md.
+services:
+  anvil:
+    image: ghcr.io/foundry-rs/foundry:latest
+    entrypoint: ["anvil"]
+    command:
+      - --host=0.0.0.0
+      - --fork-url=${RPC_URL}
+      - --fork-block-number=${FORK_BLOCK_NUMBER}
+      - --chain-id=${CHAIN_ID:-31337}
+    ports:
+      - "8545:8545"
+
+  # TODO(phase-4): add an ERC-4337 bundler (e.g. Alto or Rundler) pointed at anvil,
+  # once the target chain and EntryPoint version are fixed (docs/open-questions.md).
+
+  x402-mock:
+    build:
+      context: .
+      dockerfile: services/x402-mock/Dockerfile
+    ports:
+      - "8402:8402"
+
+  executor:
+    build:
+      context: .
+      dockerfile: executor/Dockerfile
+    environment:
+      RPC_URL: http://anvil:8545
+      BUNDLER_URL: ${BUNDLER_URL}
+      PORT: "8080"
+    ports:
+      - "8080:8080"
+    depends_on:
+      - anvil
